@@ -60,6 +60,48 @@ int majorityElement(vector<int> &nums)
     return -1;
 }
 
+// 169. Majority Element
+// moore's voting algorithm
+
+int majorityElement(vector<int> &nums)
+{
+    int n = nums.size();
+    int freq = 0;
+    int ans = 0;
+
+    for (int i = 0; i < n; i++)
+    {
+        if (freq == 0)
+        {
+            ans = nums[i];
+        }
+        if (nums[i] == ans)
+        {
+            freq++;
+        }
+        else
+        {
+            freq--;
+        }
+    }
+    int count = 0;
+    for (int val : nums)
+    {
+        if (val == ans)
+        {
+            count++;
+        }
+    }
+    if (count > n / 2)
+    {
+        return ans;
+    }
+    else
+    {
+        return -1;
+    }
+}
+
 int main()
 {
     /*Case 1 */
